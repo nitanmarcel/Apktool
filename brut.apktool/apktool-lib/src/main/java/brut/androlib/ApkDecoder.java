@@ -196,6 +196,14 @@ public class ApkDecoder {
         if (mMinSdkVersion == 0 || mMinSdkVersion > minSdkVersion) {
             mMinSdkVersion = minSdkVersion;
         }
+
+        if (mConfig.isExportTypeMetadata()) {
+            try {
+                brut.androlib.src.TypeMetadataExporter.export(decoder.getDexFile(), outDir, fileName);
+            } catch (IOException ex) {
+                LOGGER.warning("Failed to export type metadata for " + fileName + ": " + ex.getMessage());
+            }
+        }
     }
 
     private void decodeResources(File outDir) throws AndrolibException {

@@ -34,6 +34,7 @@ public class SmaliDecoder {
     private final String mDexName;
     private final boolean mBakDeb;
     private int mInferredApiLevel;
+    private DexFile mDexFile;
 
     public SmaliDecoder(File apkFile, String dexName, boolean bakDeb) {
         mApkFile = apkFile;
@@ -43,6 +44,10 @@ public class SmaliDecoder {
 
     public int getInferredApiLevel() {
         return mInferredApiLevel;
+    }
+
+    public DexFile getDexFile() {
+        return mDexFile;
     }
 
     public void decode(File outDir) throws AndrolibException {
@@ -98,6 +103,7 @@ public class SmaliDecoder {
             Baksmali.disassembleDexFile(dexFile, outDir, jobs, options);
 
             mInferredApiLevel = dexFile.getOpcodes().api;
+            mDexFile = dexFile;
         } catch (IOException ex) {
             throw new AndrolibException("Could not baksmali file: " + mDexName, ex);
         }

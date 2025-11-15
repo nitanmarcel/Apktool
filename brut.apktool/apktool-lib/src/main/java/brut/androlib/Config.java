@@ -40,6 +40,7 @@ public class Config {
     private boolean mKeepBrokenResources;
     private boolean mAnalysisMode;
     private DecodeAssets mDecodeAssets;
+    private boolean mExportTypeMetadata;
 
     // Build options
     private boolean mNoApk;
@@ -68,6 +69,7 @@ public class Config {
         mKeepBrokenResources = false;
         mAnalysisMode = false;
         mDecodeAssets = DecodeAssets.FULL;
+        mExportTypeMetadata = false;
 
         // Build options
         mNoApk = false;
@@ -192,6 +194,14 @@ public class Config {
     public void setDecodeAssets(DecodeAssets decodeAssets) {
         assert decodeAssets != null;
         mDecodeAssets = decodeAssets;
+    }
+
+    public boolean isExportTypeMetadata() {
+        return mExportTypeMetadata;
+    }
+
+    public void setExportTypeMetadata(boolean exportTypeMetadata) {
+        mExportTypeMetadata = exportTypeMetadata;
     }
 
     // Build options

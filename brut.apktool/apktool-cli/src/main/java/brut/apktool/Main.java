@@ -149,6 +149,11 @@ public class Main {
         .argName("dir")
         .build();
 
+    private static final Option decodeExportTypeMetadataOption = Option.builder()
+        .longOpt("export-type-metadata")
+        .desc("Export type information as yaml.")
+        .build();
+
     private static final Option buildForceOption = Option.builder("f")
         .longOpt("force")
         .desc("Skip changes detection and build all files.")
@@ -237,6 +242,7 @@ public class Main {
             decodeOptions.addOption(decodeNoResOption);
             decodeOptions.addOption(decodeNoSrcOption);
             decodeOptions.addOption(decodeOutputOption);
+            decodeOptions.addOption(decodeExportTypeMetadataOption);
             decodeOptions.addOption(frameDirOption);
             decodeOptions.addOption(frameTagOption);
             decodeOptions.addOption(jobsOption);
@@ -488,6 +494,9 @@ public class Main {
         }
         if (cli.hasOption(decodeNoAssetsOption)) {
             config.setDecodeAssets(Config.DecodeAssets.NONE);
+        }
+        if (cli.hasOption(decodeExportTypeMetadataOption)) {
+            config.setExportTypeMetadata(true);
         }
 
         File outDir;
